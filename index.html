@@ -219,7 +219,7 @@ details.ayuda summary:hover{text-decoration:underline}
   white-space:nowrap;
 }
 #qNum{flex:1;min-width:0;text-align:center;font-weight:bold;font-size:10.5px;color:#202020;white-space:nowrap;overflow:hidden;text-overflow:clip}
-#dots{flex:none;display:flex;gap:4px;max-width:38%;overflow-x:auto;padding:1px;scrollbar-width:none}
+#dots{flex:none;display:flex;gap:4px;max-width:38%;overflow:hidden;padding:1px;scrollbar-width:none}
 #dots::-webkit-scrollbar{display:none}
 .dot{
   flex:none;width:10px;height:10px;background:#fff;
@@ -578,6 +578,58 @@ details.ayuda summary:hover{text-decoration:underline}
   .screen.active,#qBanner.pop,.feedback.bad,.feedback.good,#nextBtn.show,#repeatQBtn.show,
   #field.shake,.particle,.diya .flame{animation:none}
 }
+
+/* ================== ADAPTACIÓN A PANTALLAS PEQUEÑAS: todo cabe, sin scroll ================== */
+#screen-setup,#screen-win,#dashList,#qBanner,.ans-legend{overflow:hidden}
+.ans-legend{font-size:11.5px}
+.ans-legend .ans-item{font-size:inherit !important}
+.ai-note.short{display:none}
+.setup-grid{flex:1 1 0;min-height:0}
+.pbar{width:72px;height:12px;background:#fff;border:2px solid;border-color:var(--dark) #fff #fff var(--dark)}
+.pbar i{display:block;height:100%;background:var(--navy)}
+.dash-nav{flex:none;display:flex;align-items:center;justify-content:center;gap:8px}
+.dash-nav .btn{min-height:26px;padding:2px 14px}
+#dashPage{font-family:var(--px);font-size:19px;line-height:1;color:var(--navy);min-width:86px;text-align:center}
+
+@media (max-width:640px),(max-height:700px){
+  body{padding:calc(2px + env(safe-area-inset-top)) calc(2px + env(safe-area-inset-right)) calc(2px + env(safe-area-inset-bottom)) calc(2px + env(safe-area-inset-left))}
+  #ventana{width:100%;height:100%;box-shadow:none}
+  .hero .subtitle{display:none}
+  .hero{padding:3px 6px}
+  .setup-grid{grid-template-rows:minmax(0,1fr) auto;gap:3px}
+  .material-box details.ayuda{display:none}
+  .ai-note.long{display:none}
+  .ai-note.short{display:block}
+  #material{min-height:0}
+  .lbl{font-size:10px;margin-bottom:2px}
+  #qBanner{max-height:17dvh;padding:4px 6px}
+  .ans-legend{font-size:12px;max-height:22dvh;padding:3px}
+  .hint{display:none}
+  #nextBtn,#repeatQBtn{display:inline-flex !important;visibility:hidden}
+  #nextBtn.show,#repeatQBtn.show{visibility:visible}
+  #screen-game .btn-row{min-height:34px}
+  #screen-game .btn{min-height:32px;padding:4px 10px}
+  .field-wrap{padding:1px;border-width:2px}
+  .game-hud{min-height:22px}
+  .hud-chip{font-size:19px;min-width:76px}
+  .win-inner{gap:4px}
+  .diya{width:clamp(34px,8dvh,56px)}
+  .win-msg{font-size:11px;line-height:1.3}
+  .stat{padding:3px}
+  .stat .num{font-size:22px}
+  #screen-win .btn-row .btn{min-height:32px;font-size:11px;padding:3px 8px}
+  .dash-row{padding:3px 5px}
+  .dash-q{font-size:11.5px}
+}
+@media (max-height:520px){
+  .hero .logo93,.diya{display:none}
+  .hero h1{font-size:18px}
+}
+@media (orientation:landscape) and (max-height:600px){
+  .setup-grid{grid-template-rows:minmax(0,1fr)}
+  .ans-legend{max-height:none}
+  #qBanner{max-height:32dvh}
+}
 </style>
 </head>
 <body>
@@ -640,7 +692,8 @@ details.ayuda summary:hover{text-decoration:underline}
             <div class="ai-key">
               <label for="groqKey">🔑 API KEY DE GROQ</label>
               <input type="password" id="groqKey" placeholder="Pega aquí tu key (gsk_...)" autocomplete="off" spellcheck="false">
-              <p class="ai-note">🆓 Consíguela gratis en <b>console.groq.com/keys</b> (API Keys). La IA inventará 2 respuestas incorrectas creíbles (¡que confunden! 🤯) para cada pregunta. Si la dejas vacía, se usan distractores de tu propio material. Tu key solo se guarda en tu navegador 🔒</p>
+              <p class="ai-note short">🆓 Gratis en <b>console.groq.com/keys</b> · opcional · tu key queda solo en tu navegador 🔒</p>
+              <p class="ai-note long">🆓 Consíguela gratis en <b>console.groq.com/keys</b> (API Keys). La IA inventará 2 respuestas incorrectas creíbles (¡que confunden! 🤯) para cada pregunta. Si la dejas vacía, se usan distractores de tu propio material. Tu key solo se guarda en tu navegador 🔒</p>
               <details class="ayuda">
                 <summary>🧠 Modelo (avanzado)</summary>
                 <div style="padding-top:3px">
@@ -672,7 +725,7 @@ details.ayuda summary:hover{text-decoration:underline}
           <canvas id="field" width="640" height="640" aria-label="Campo de burbujas"></canvas>
           <div class="feedback" id="feedback"></div>
         </div>
-        <p class="hint" id="hint">🎯 Apunta con el mouse (o tu dedo), haz clic para disparar y explota la burbuja con la LETRA de la respuesta correcta (A, B o C) 🫧</p>
+        <p class="hint" id="hint">🎯 Apunta con el mouse o arrastrando el dedo y suelta para disparar (← → y ESPACIO también). Revienta la burbuja con la LETRA correcta 🫧 ¡Grupos del mismo color = bonus y acertar a la primera = racha! 🔥</p>
         <div class="btn-row">
           <button class="btn" id="repeatQBtn" type="button">🔁 REPETIR</button>
           <button class="btn primary" id="nextBtn" type="button">SIGUIENTE ➡️</button>
@@ -686,6 +739,7 @@ details.ayuda summary:hover{text-decoration:underline}
           <span id="dashCount"></span>
         </div>
         <div id="dashList"></div>
+        <div class="dash-nav"><button class="btn" id="dashPrev" type="button" aria-label="Anterior">◀</button><span id="dashPage"></span><button class="btn" id="dashNext" type="button" aria-label="Siguiente">▶</button></div>
         <div class="btn-row">
           <button class="btn" id="dashBackBtn" type="button">⬅ VOLVER</button>
           <button class="btn primary" id="dashPlayAllBtn" type="button">🎮 ¡TODAS AL AZAR!</button>
@@ -742,7 +796,7 @@ const LS_KEY = 'shotBubblesMaterial_v1';
 let questions = [], deck = [], idx = 0, totalWrong = 0, score = 0, scoreAtQStart = 0;
 let wrongCache = {}, aiNote = '';
 let generation = 0;
-const HINT_BASE = '🎯 Apunta con el mouse (o tu dedo), haz clic para disparar y explota la burbuja con la LETRA de la respuesta correcta (A, B o C) 🫧';
+const HINT_BASE = '🎯 Apunta con el mouse o arrastrando el dedo y suelta para disparar (← → y ESPACIO también). Revienta la burbuja con la LETRA correcta 🫧 ¡Grupos del mismo color = bonus y acertar a la primera = racha! 🔥';
 
 const setStatus = txt => { $('#mensaje').textContent = txt; };
 
@@ -862,7 +916,8 @@ const SX = W / 2, SY = H - 56, PROJ_R = 15, TOP_LIMIT = PROJ_R + 4;
 
 let decos = [], answers = [], particles = [], popups = [], stars = [];
 let proj = null, aimAng = -Math.PI / 2, state = 'idle', centerMsg = null;
-let combo = 0, lastPop = 0, ammoColor = pick(CANDY);
+let combo = 0, lastPop = 0, ammoColor = pick(CANDY), nextColor = pick(CANDY);
+let streak = 0, triesThisQ = 0, trail = [], flash = 0, aiming = false, aimTarget = null;
 
 const STAR_COLORS = ['#ffffff','#ffffff','#a8ffff','#ffffa8'];
 for(let i = 0; i < 42; i++)
@@ -958,7 +1013,7 @@ function layoutDecorative(){
     for(let c = 0; c < cols; c++){
       const x = off + 26 + c * r * 2.04;
       if(x > W - 20 || Math.random() < .12) continue;
-      decos.push({ x, y, r, color: pick(CANDY), born: performance.now() + (k++) * 18 });
+      decos.push({ x, y, r, color: pick(CANDY.slice(0, 5)), born: performance.now() + (k++) * 18 });
     }
   }
 }
@@ -1009,16 +1064,19 @@ function fire(ang){
   if(state !== 'aim') return;
   state = 'flying';
   proj = { x: SX, y: SY, dx: Math.cos(ang), dy: Math.sin(ang), color: ammoColor };
-  ammoColor = pick(CANDY);
+  ammoColor = nextColor; nextColor = pick(CANDY); trail = [];
   note(300, 0, .08, 'square', .05);
 }
 
 function onCorrect(a, now){
   state = 'celebrate';
   addScore(25);
+  const first = triesThisQ === 0;
+  if(first){ streak++; addScore(10 + Math.min(streak, 5) * 5); }
+  flash = 1;
   spawnPop(a.x, ansY(a, now), '#FFFF55', true);
   playCorrect();
-  centerMsg = { text: '¡CORRECTO!', sub: pick(PRAISES), t: 0, color: '#FFFF55' };
+  centerMsg = { text: '¡CORRECTO!', sub: first ? (streak > 1 ? `RACHA x${streak} 🔥` : '¡A LA PRIMERA! ⭐') : pick(PRAISES), t: 0, color: '#FFFF55' };
   const rect = cv.getBoundingClientRect();
   burst(rect.left + (a.x / W) * rect.width, rect.top + (ansY(a, now) / H) * rect.height);
   const all = [...decos, ...answers.filter(x => !x.spent)];
@@ -1042,7 +1100,7 @@ function onCorrect(a, now){
 }
 
 function onWrong(a, now){
-  totalWrong++;
+  totalWrong++; triesThisQ++; streak = 0;
   a.spent = true; a.respawnAt = now + 1500;
   spawnPop(a.x, ansY(a, now), '#FF5555', true, false);
   popups.push({ x: a.x, y: ansY(a, now) - 34, text: '✖', t: 0, color: '#ff8a75' });
@@ -1058,6 +1116,8 @@ function update(dt, now){
   for(const a of answers)
     if(a.spent && a.respawnAt && now > a.respawnAt){ a.spent = false; a.respawnAt = 0; }
   particles = particles.filter(p => (p.t += dt) < 620);
+  trail = trail.filter(p => (p.t += dt) < 320);
+  flash = Math.max(0, flash - dt / 500);
   particles.forEach(p => { p.x += p.vx * dt / 16.7; p.y += p.vy * dt / 16.7; p.vy += .12 * dt / 16.7; });
   popups = popups.filter(p => (p.t += dt) < 900);
   if(centerMsg && (centerMsg.t += dt) > 1500) centerMsg = null;
@@ -1066,6 +1126,7 @@ function update(dt, now){
   if(state === 'flying' && proj){
     const sp = 11 * dt / 16.7;
     proj.x += proj.dx * sp; proj.y += proj.dy * sp;
+    trail.push({ x: proj.x, y: proj.y, t: 0, c: proj.color });
     if(proj.x < PROJ_R){ proj.x = PROJ_R; proj.dx *= -1; }
     if(proj.x > W - PROJ_R){ proj.x = W - PROJ_R; proj.dx *= -1; }
     if(proj.y <= TOP_LIMIT){ spawnPop(proj.x, TOP_LIMIT, proj.color); proj = null; state = 'aim'; return; }
@@ -1076,10 +1137,17 @@ function update(dt, now){
         if(hit.ok) onCorrect(hit, now);
         else { onWrong(hit, now); state = 'aim'; }
       }else{
-        decos = decos.filter(b => b !== hit);
-        spawnPop(hit.x, hit.y, hit.color);
-        addScore(6);
-        combo++; lastPop = now;
+        const cluster = new Set([hit]), stack = [hit];
+        while(stack.length){
+          const c = stack.pop();
+          for(const b of decos)
+            if(!cluster.has(b) && b.color === c.color && Math.hypot(b.x - c.x, b.y - c.y) < (b.r + c.r) * 1.15){ cluster.add(b); stack.push(b); }
+        }
+        decos = decos.filter(b => !cluster.has(b));
+        cluster.forEach(b => spawnPop(b.x, b.y, b.color, false, b === hit));
+        addScore(6 * cluster.size + (cluster.size > 2 ? 10 : 0));
+        if(cluster.size > 1) popups.push({ x: hit.x, y: hit.y - 26, text: `¡x${cluster.size}!`, t: 0, color: '#55ffff' });
+        combo += cluster.size; lastPop = now;
         note(380 + Math.min(combo, 8) * 60, 0, .06, 'square', .06);
         if(combo === 3) centerMsg = { text: pick(PRAISES), sub: '', t: 0, color: '#ff8ac2' };
         proj = null; state = 'aim';
@@ -1089,6 +1157,7 @@ function update(dt, now){
 }
 
 function drawAimPath(){
+  aimTarget = null;
   let x = SX, y = SY, dx = Math.cos(aimAng), dy = Math.sin(aimAng);
   const pts = [];
   for(let i = 0; i < 200; i++){
@@ -1096,7 +1165,9 @@ function drawAimPath(){
     if(x < PROJ_R){ x = PROJ_R; dx *= -1; }
     if(x > W - PROJ_R){ x = W - PROJ_R; dx *= -1; }
     pts.push([x, y]);
-    if(y < TOP_LIMIT + 6 || hitAny(x, y, PROJ_R)) break;
+    const h = hitAny(x, y, PROJ_R);
+    if(h && h.R) aimTarget = h;
+    if(y < TOP_LIMIT + 6 || h) break;
   }
   pts.forEach(([px, py], i) => {
     if(i % 2) return;
@@ -1110,6 +1181,10 @@ function drawAimPath(){
 function draw(now){
   ctx.fillStyle = bgPattern;
   ctx.fillRect(0, 0, W, H);
+  const sky = ctx.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, 'rgba(16,132,208,.28)'); sky.addColorStop(.55, 'rgba(0,0,0,0)'); sky.addColorStop(1, 'rgba(0,0,0,.5)');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+  if(state !== 'aim') aimTarget = null;
 
   /* estrellitas pixel */
   for(const s of stars){
@@ -1135,9 +1210,15 @@ function draw(now){
     if(a.spent) continue;
     const y = ansY(a, now);
     drawBubble(a.x, y, a.R, '#FFFF55');
+    const tgt = a === aimTarget;
+    if(tgt){
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.setLineDash([6, 6]); ctx.lineDashOffset = -now / 40;
+      ctx.beginPath(); ctx.arc(a.x, y, a.R + 11, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    }
     ctx.fillStyle = '#ffffff';
-    for(let k = 0; k < 8; k++){
-      const ang = now / 1500 + k * Math.PI / 4;
+    const nsp = tgt ? 14 : 8;
+    for(let k = 0; k < nsp; k++){
+      const ang = now / (tgt ? 700 : 1500) + k * Math.PI * 2 / nsp;
       const px = a.x + Math.cos(ang) * (a.R + 5);
       const py = y + Math.sin(ang) * (a.R + 5);
       ctx.fillRect(Math.round(px) - 1, Math.round(py) - 1, 3, 3);
@@ -1147,6 +1228,14 @@ function draw(now){
     ctx.fillStyle = '#000000';
     ctx.fillText(a.letter, a.x, y + 2);
   }
+
+  for(const p of trail){
+    const f = 1 - p.t / 320;
+    ctx.globalAlpha = .5 * f; ctx.fillStyle = p.c;
+    const sz = Math.round(10 * f) + 3;
+    ctx.fillRect(Math.round(p.x - sz / 2), Math.round(p.y - sz / 2), sz, sz);
+  }
+  ctx.globalAlpha = 1;
 
   /* proyectil */
   if(proj) drawBubble(proj.x, proj.y, PROJ_R, proj.color);
@@ -1176,6 +1265,23 @@ function draw(now){
     if(centerMsg.sub) pixelText(centerMsg.sub, 0, 40, 22, '#ffffff', 'center', 2);
     ctx.restore();
   }
+
+  if(flash > 0){ ctx.globalAlpha = flash * .35; ctx.fillStyle = '#ffff99'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+
+  /* tubo del cañón: gira hacia donde apuntas */
+  ctx.save();
+  ctx.translate(SX, SY); ctx.rotate(aimAng + Math.PI / 2);
+  ctx.fillStyle = '#000';    ctx.fillRect(-11, -58, 22, 62);
+  ctx.fillStyle = '#808080'; ctx.fillRect(-9, -56, 18, 58);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(-9, -56, 4, 58);
+  ctx.fillStyle = '#404040'; ctx.fillRect(5, -56, 4, 58);
+  ctx.fillStyle = '#000080'; ctx.fillRect(-11, -58, 22, 9);
+  ctx.fillStyle = '#FFFF55'; ctx.fillRect(-11, -49, 22, 2);
+  ctx.restore();
+
+  /* siguiente burbuja */
+  pixelText('SIG.', SX - 104, SY - 18, 20, '#ffffff', 'center', 2);
+  drawBubble(SX - 104, SY + 8, 12, nextColor);
 
   /* cañón estilo botón Win95 */
   const bx = SX - 38, by = H - 44, bw = 76, bh = 28;
@@ -1233,28 +1339,64 @@ addEventListener('resize', fitCanvas);
 addEventListener('orientationchange', () => setTimeout(fitCanvas, 250));
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitCanvas);
 
+/* ---------- texto que se ajusta solo (sin scroll) ---------- */
+function fitTexts(){
+  if(!$('#screen-game').classList.contains('active')) return;
+  for(const el of [$('#qBanner'), $('#ansLegend')]){
+    el.style.fontSize = '';
+    if(!el.clientHeight) continue;
+    let sz = parseFloat(getComputedStyle(el).fontSize);
+    while(sz > 8.5 && el.scrollHeight > el.clientHeight + 1){ sz -= .5; el.style.fontSize = sz + 'px'; }
+  }
+}
+addEventListener('resize', fitTexts);
+addEventListener('orientationchange', () => setTimeout(() => { fitTexts(); fitCanvas(); }, 260));
+
 /* entrada: mouse y táctil */
 function toGame(e){
   const r = cv.getBoundingClientRect();
   return { x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (H / r.height) };
 }
-cv.addEventListener('pointermove', e => {
+function aimFrom(e){
   const p = toGame(e);
-  let ang = Math.atan2(p.y - SY, p.x - SX);
-  const MIN = -Math.PI + .18, MAX = -.18;
-  aimAng = Math.max(MIN, Math.min(MAX, ang));
-});
+  const ang = Math.atan2(p.y - SY, p.x - SX);
+  aimAng = Math.max(-Math.PI + .18, Math.min(-.18, ang));
+  return ang;
+}
 cv.addEventListener('pointerdown', e => {
   if(state !== 'aim') return;
-  const p = toGame(e);
-  let ang = Math.atan2(p.y - SY, p.x - SX);
+  aiming = true;
+  try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+  aimFrom(e);
+});
+cv.addEventListener('pointermove', e => { if(e.pointerType === 'mouse' || aiming) aimFrom(e); });
+cv.addEventListener('pointerup', e => {
+  if(!aiming) return;
+  aiming = false;
+  const ang = aimFrom(e);
   if(ang > -.15 || ang < -Math.PI + .15) return;
-  fire(ang);
+  fire(aimAng);
+});
+cv.addEventListener('pointercancel', () => { aiming = false; });
+addEventListener('keydown', e => {
+  if(!$('#screen-game').classList.contains('active')) return;
+  const k = e.key;
+  if(k === 'ArrowLeft' || k === 'ArrowRight'){
+    aimAng = Math.max(-Math.PI + .18, Math.min(-.18, aimAng + (k === 'ArrowLeft' ? -.05 : .05)));
+    e.preventDefault();
+  }else if(k === ' ' || k === 'ArrowUp' || k === 'Enter'){
+    if(state === 'aim'){ fire(aimAng); e.preventDefault(); }
+    else if(state === 'celebrate'){ next(); e.preventDefault(); }
+  }
 });
 cv.addEventListener('contextmenu', e => e.preventDefault());
 
 /* ---------- flujo del juego ---------- */
 function renderDots(){
+  if(deck.length > 12){
+    $('#dots').innerHTML = `<div class="pbar"><i style="width:${Math.round((idx + 1) / deck.length * 100)}%"></i></div>`;
+    return;
+  }
   $('#dots').innerHTML = deck.map((_, i) =>
     `<span class="dot ${i < idx ? 'done' : ''} ${i === idx ? 'current' : ''}"></span>`).join('');
 }
@@ -1273,8 +1415,8 @@ function renderQuestion(){
   $('#ansLegend').innerHTML = answers.map((a) =>
     `<div class="ans-item"><span class="ans-chip">${a.letter}</span><span>${escapeHtml(a.t)}</span></div>`).join('');
   $('#ansLegend').scrollTop = 0;
-  requestAnimationFrame(() => { $('#ansLegend').scrollTop = 0; fitCanvas(); });
-  particles = []; popups = []; centerMsg = null; proj = null;
+  requestAnimationFrame(() => { fitTexts(); fitCanvas(); });
+  particles = []; popups = []; centerMsg = null; proj = null; trail = []; triesThisQ = 0; flash = 0;
   state = 'aim';
   const fb = $('#feedback');
   fb.textContent = ''; fb.className = 'feedback';
@@ -1283,7 +1425,7 @@ function renderQuestion(){
   $('#nextBtn').textContent = (idx === deck.length - 1) ? 'VER RESULTADOS 🏆' : 'SIGUIENTE ➡️';
   $('#hint').textContent = HINT_BASE + aiNote;
   scoreAtQStart = score;
-  setStatus(`Pregunta ${idx + 1} de ${deck.length}.`);
+  setStatus(`Pregunta ${idx + 1} de ${deck.length}.${aiNote}`);
 }
 
 function repeatCurrent(){
@@ -1349,26 +1491,49 @@ function showWin(){
   note(523,0,.18,'square',.06); note(659,.14,.18,'square',.06); note(784,.28,.18,'square',.06); note(1047,.42,.4,'square',.055);
 }
 
-/* ---------- dashboard ---------- */
+/* ---------- dashboard (paginado: nunca hace falta scroll) ---------- */
+let dashStart = 0, dashNextStart = 0, dashHist = [];
+function dashRow(qa, i){
+  const row = document.createElement('div');
+  row.className = 'dash-row';
+  row.innerHTML = `
+    <span class="dash-num">${i + 1}</span>
+    <div class="dash-text">
+      <div class="dash-q">${escapeHtml(qa.q)}</div>
+      <div class="dash-a">📿 ${escapeHtml(qa.a)}</div>
+    </div>
+    <button class="play-btn" type="button" title="Jugar esta pregunta">▶</button>`;
+  row.querySelector('.play-btn').onclick = () => startGame(i);
+  return row;
+}
+function renderDash(start){
+  const list = $('#dashList');
+  if(!$('#screen-dash').classList.contains('active') || !list.clientHeight) return;
+  list.innerHTML = '';
+  dashStart = Math.max(0, Math.min(start, questions.length - 1));
+  let i = dashStart;
+  while(i < questions.length){
+    list.appendChild(dashRow(questions[i], i));
+    if(i > dashStart && list.scrollHeight > list.clientHeight + 1){ list.lastChild.remove(); break; }
+    i++;
+  }
+  dashNextStart = i;
+  $('#dashPage').textContent = `${dashStart + 1}–${dashNextStart} / ${questions.length}`;
+  $('#dashPrev').disabled = dashHist.length === 0;
+  $('#dashNext').disabled = dashNextStart >= questions.length;
+  $('#dashPrev').style.cursor = $('#dashNext').style.cursor = 'pointer';
+}
+$('#dashNext').onclick = () => { dashHist.push(dashStart); renderDash(dashNextStart); };
+$('#dashPrev').onclick = () => { if(dashHist.length) renderDash(dashHist.pop()); };
+if('ResizeObserver' in window) new ResizeObserver(() => renderDash(dashStart)).observe($('#dashList'));
+
 function openDash(){
   if(!ensureQuestions()){ showScreen('setup'); return; }
   localStorage.setItem(LS_KEY, $('#material').value);
-  const list = $('#dashList'); list.innerHTML = '';
-  questions.forEach((qa, i) => {
-    const row = document.createElement('div');
-    row.className = 'dash-row';
-    row.innerHTML = `
-      <span class="dash-num">${i + 1}</span>
-      <div class="dash-text">
-        <div class="dash-q">${escapeHtml(qa.q)}</div>
-        <div class="dash-a">📿 ${escapeHtml(qa.a)}</div>
-      </div>
-      <button class="play-btn" type="button" title="Jugar esta pregunta">▶</button>`;
-    row.querySelector('.play-btn').onclick = () => startGame(i);
-    list.appendChild(row);
-  });
   $('#dashCount').textContent = `${questions.length} pregunta${questions.length === 1 ? '' : 's'} ✨`;
   showScreen('dash');
+  dashHist = [];
+  requestAnimationFrame(() => renderDash(0));
   setStatus(`${questions.length} pregunta${questions.length === 1 ? '' : 's'} en el material.`);
 }
 
