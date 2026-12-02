@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#008080">
+<meta name="theme-color" content="#6b0f1a">
 <meta name="mobile-web-app-capable" content="yes">
-<title>🫧 Shot de Bubbles 93 · Windows 93 Lite</title>
+<title>🪷 ज्ञान बुलबुले · Shot de Bubbles</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --face:#c0c0c0; --hi:#dfdfdf; --lo:#808080; --dark:#404040;
   --navy:#000080; --blue:#1084d0; --gold:#ffff55; --cream:#ffffe1;
-  --teal:#008080; --red:#b00000; --px:'VT323','Courier New',monospace;
+  --teal:#008080; --red:#b00000; --px:'Yatra One',Georgia,serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -630,20 +630,193 @@ details.ayuda summary:hover{text-decoration:underline}
   .ans-legend{max-height:none}
   #qBanner{max-height:32dvh}
 }
+
+/* ================== TEMA HINDÚ TRADICIONAL ================== */
+:root{
+  --face:#fff1cf; --hi:#fff8e6; --lo:#c9a25a; --dark:#8a5a14;
+  --navy:#6b0f1a; --blue:#b3261e; --gold:#ffd166; --cream:#fff6dd;
+  --red:#b00020; --saf:#ff9933; --maroon:#6b0f1a; --gold2:#e8b74a; --peacock:#0b6e75;
+  --px:'Yatra One',Georgia,serif;
+  --body:'Mukta','Segoe UI',Tahoma,sans-serif;
+}
+body{
+  font-family:var(--body);font-size:13px;color:#2a0a0a;
+  background-color:#4a0b17;
+  background-image:
+    radial-gradient(circle at 50% 0,rgba(255,153,51,.30),transparent 62%),
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23e8b74a' stroke-opacity='.22' stroke-width='1.2'%3E%3Cpath d='M28 4 52 28 28 52 4 28Z'/%3E%3Ccircle cx='28' cy='28' r='9'/%3E%3Cpath d='M28 19v18M19 28h18'/%3E%3C/g%3E%3Ccircle cx='28' cy='28' r='2.4' fill='%23ff9933' fill-opacity='.45'/%3E%3C/svg%3E");
+}
+::selection{background:var(--maroon);color:var(--gold)}
+#ventana{
+  background:linear-gradient(#fff6dd,#ffe9b8);
+  border:3px solid var(--gold2);border-radius:14px;
+  box-shadow:0 0 0 2px #6b0f1a,0 10px 24px rgba(0,0,0,.55),inset 0 0 0 2px #fff8e6;
+  padding:4px;
+}
+#barra{
+  height:28px;font-family:var(--px);font-weight:normal;font-size:14px;letter-spacing:.3px;
+  background:linear-gradient(90deg,#6b0f1a,#b3261e 60%,#ff9933);
+  border-radius:9px 9px 0 0;border-bottom:2px solid var(--gold2);
+  text-shadow:1px 1px 0 #3a0610;
+}
+#barra .titulo .lite{font-family:var(--body);font-weight:700;font-size:9px;color:var(--gold);letter-spacing:1px}
+.tbtn{
+  width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff3c4,#e8b74a);
+  border:1.5px solid #6b3a0a;box-shadow:0 1px 0 #3a0610;color:#6b0f1a;font-size:11px;
+}
+.tbtn:active{box-shadow:inset 0 2px 3px rgba(0,0,0,.4);padding-top:0;border-color:#6b3a0a}
+.toran{
+  flex:none;height:11px;margin:0 6px;
+  background:radial-gradient(circle at 9px 0,#ff9933 0 4.5px,#c1121f 5px 6.5px,transparent 7px) 0 0/18px 11px repeat-x;
+}
+.logo93,.diya{image-rendering:auto}
+.hero{
+  background:linear-gradient(#fffaf0,#ffeec4);
+  border:2px solid var(--gold2);border-radius:10px;
+  box-shadow:inset 0 0 0 2px #fff8e6;
+}
+.hero h1{font-family:var(--px);color:var(--maroon);text-shadow:1px 1px 0 var(--gold);letter-spacing:.3px}
+.badge93{background:var(--saf);color:#4a0b17;border:1px solid #8a3b06;border-radius:6px;font-family:var(--body);font-size:9px}
+.subtitle{color:#5b3a1a}
+.subtitle .deva,.dash-head h2 .deva{font-family:var(--body);color:var(--maroon)}
+.dash-head h2 .deva{color:var(--gold)}
+fieldset{background:rgba(255,250,235,.7);border:2px solid var(--gold2);border-radius:10px}
+fieldset legend{font-family:var(--px);font-weight:normal;color:var(--maroon);font-size:12px}
+fieldset legend .tag{background:var(--saf);color:#4a0b17;border-radius:6px;font-family:var(--body);font-weight:700}
+.lbl,.ai-key label{color:#4a1a0a}
+#material,#groqKey,#groqModel{
+  font-family:var(--body);background:#fffdf5;
+  border:2px solid var(--gold2);border-radius:8px;box-shadow:inset 0 1px 3px rgba(107,15,26,.25);
+}
+#material:focus,#groqKey:focus,#groqModel:focus{background:#fff;outline:2px solid var(--saf);outline-offset:0}
+.example{background:#fffdf5;border:1px dashed var(--gold2);border-radius:6px;font-family:var(--body)}
+details.ayuda summary{color:var(--maroon)}
+.ai-note b{color:var(--maroon)}
+#setupMsg{color:var(--red)}
+
+.btn{
+  font-family:var(--body);font-weight:800;letter-spacing:.3px;
+  color:#fff6dd;text-shadow:0 1px 0 rgba(0,0,0,.45);
+  background:linear-gradient(#ffa94d,#e8731c 60%,#c75a0e);
+  border:2px solid #8a3b06;border-radius:999px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 #6b2a04;
+}
+.btn:hover{background:linear-gradient(#ffb866,#f08024 60%,#d3640f)}
+.btn:active{background:linear-gradient(#d3640f,#e8731c);border-color:#8a3b06;box-shadow:inset 0 2px 4px rgba(0,0,0,.35);transform:translateY(1px)}
+.btn.primary{background:linear-gradient(#a3202c,#6b0f1a);color:var(--gold);border-color:var(--gold2);outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 #3a0610}
+.btn.primary:hover{background:linear-gradient(#b3262f,#7d1420)}
+.btn:disabled{background:#d9c8a0;color:#8a7440;text-shadow:none;border-color:#b9a672;box-shadow:none;transform:none}
+.btn:focus-visible,.tbtn:focus-visible{outline:2px dashed var(--maroon);outline-offset:2px}
+
+.hud-chip{
+  font-family:var(--px);color:var(--maroon);
+  background:linear-gradient(#fffaf0,#ffe7ad);border:2px solid var(--gold2);border-radius:999px;
+}
+#qNum{color:#4a1a0a;font-family:var(--body);font-weight:700}
+.dot{border-radius:50%;background:#fff;border:1.5px solid var(--gold2)}
+.dot.current{background:var(--saf);border-color:#8a3b06}
+.dot.done{background:var(--maroon);border-color:var(--gold2)}
+.pbar{background:#fff;border:2px solid var(--gold2);border-radius:999px;overflow:hidden}
+.pbar i{background:linear-gradient(90deg,var(--saf),var(--maroon))}
+#qBanner,.dash-head{
+  background:linear-gradient(90deg,#6b0f1a,#9c1b2a 60%,#4a1a6b);
+  border:2px solid var(--gold2);border-radius:10px;box-shadow:inset 0 0 0 1px #3a0610;
+  color:#fff6dd;font-family:var(--body);font-weight:700;
+}
+.dash-head h2{font-family:var(--px);font-weight:normal;font-size:14px}
+#dashCount{color:var(--gold)}
+.qmark{
+  border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#e8b74a);
+  border:1.5px solid #6b3a0a;color:var(--maroon);font-family:var(--body);font-weight:800;box-shadow:none;
+}
+.ans-legend,#dashList{background:#fffdf5;border:2px solid var(--gold2);border-radius:10px}
+.ans-item{border-bottom:1px dotted #d9b86a;color:#2a0a0a;font-weight:600}
+.ans-chip,.dash-num{
+  border-radius:50%;font-family:var(--px);
+  background:radial-gradient(circle at 35% 30%,#b3262f,#6b0f1a);color:var(--gold);border:2px solid var(--gold2);
+}
+.field-wrap{
+  background:#2b0d33;border:3px solid var(--gold2);border-radius:12px;
+  box-shadow:0 0 0 2px #6b0f1a,inset 0 0 14px rgba(0,0,0,.6);
+}
+.field-wrap::after{display:none}
+#field{background:#2b0d33;border-radius:8px}
+.feedback{font-family:var(--px)}
+.hint{background:var(--cream);border:1px solid var(--gold2);border-radius:8px;color:#4a1a0a}
+
+.dash-row{border-bottom:1px dotted #d9b86a}
+.dash-row:hover{background:linear-gradient(90deg,var(--maroon),#9c1b2a);color:#fff6dd}
+.dash-row:hover .dash-a{color:var(--gold)}
+.dash-row:hover .dash-num{background:radial-gradient(circle at 35% 30%,#fff3c4,#e8b74a);color:var(--maroon);border-color:#6b3a0a}
+.dash-a{color:#6b4a1a}
+.play-btn{
+  border-radius:50%;background:linear-gradient(#ffa94d,#e8731c);color:#fff6dd;
+  border:2px solid #8a3b06;box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+}
+.play-btn:active{box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
+#dashPage{color:var(--maroon)}
+
+.win-title{font-family:var(--px);color:var(--maroon);text-shadow:1px 1px 0 var(--gold)}
+.win-msg{color:#4a1a0a;font-weight:600}
+.stat{background:#fffdf5;border:2px solid var(--gold2);border-radius:10px}
+.stat .num{font-family:var(--px);color:var(--maroon)}
+.stat .lbl{color:#5b3a1a;font-weight:700}
+
+#mensaje,#reloj,#muteBtn{background:#fff6dd;border:2px solid var(--gold2);border-radius:8px;box-shadow:none;color:#4a1a0a}
+#muteBtn:active{background:#ffe7ad;box-shadow:inset 0 2px 3px rgba(0,0,0,.25)}
+#reloj{font-family:var(--px)}
+.particle{border:0;border-radius:50% 0 50% 0}
+@media (max-width:640px),(max-height:700px){
+  #ventana{border-radius:10px;padding:3px}
+  #barra{height:26px;font-size:13px}
+  .tbtn{width:23px;height:23px}
+  .toran{height:9px;background-size:16px 9px;background-image:radial-gradient(circle at 8px 0,#ff9933 0 4px,#c1121f 4.5px 5.8px,transparent 6.2px)}
+}
+@media (max-height:520px){ .toran{display:none} }
+
+/* ====== AJUSTES EXTRA: pantallas muy pequeñas (todo cabe, nada se corta de golpe) ====== */
+.ans-item > span:last-child,#qText{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:var(--lc,99)}
+@media (max-height:600px) and (orientation:portrait),(max-width:340px){
+  .toran{display:none}
+  #estado{height:24px}
+  #ventana{padding:2px}
+  .ans-legend{padding:2px;gap:1px}
+  .ans-item{padding:2px 4px}
+  .ans-chip{width:22px;height:22px;font-size:15px}
+  #qBanner{padding:3px 6px}
+  #screen-game .btn-row{min-height:30px}
+  #screen-game .btn{min-height:28px;font-size:11px}
+}
+@media (max-height:500px){ .hero{display:none} }
+@media (max-height:420px) and (orientation:landscape){
+  .ans-chip{width:19px;height:19px;font-size:13px}
+  .ans-item{padding:1px 3px;gap:5px}
+  #qBanner{max-height:28dvh}
+  .hud-chip{font-size:16px;min-width:64px}
+  #screen-game .btn-row{min-height:28px}
+  #screen-game .btn{min-height:26px}
+  .win-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .win-title{font-size:22px}
+  .win-msg{font-size:10px}
+}
 </style>
 </head>
 <body>
 
 <div id="ventana">
   <div id="barra">
-    <svg class="tico" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
-      <path fill="#00AAAA" stroke="#000" stroke-width="1" d="M9 4h8v1h2v1h1v2h1v7h-1v2h-1v1h-2v1H9v-1H7v-1H6v-2H5v-7h1V6h1V5h2z"/>
-      <path fill="#AA00AA" stroke="#000" stroke-width="1" d="M21 17h5v1h2v2h1v5h-1v2h-2v1h-5v-1h-2v-2h-1v-5h1v-2h2z"/>
-      <rect x="8" y="7" width="3" height="3" fill="#fff"/>
-      <rect x="22" y="20" width="2" height="2" fill="#fff"/>
-      <rect x="13" y="20" width="4" height="4" fill="#FFFF55" stroke="#000"/>
+    <svg class="tico" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="14" fill="#0b8a8f" stroke="#e8b74a" stroke-width="2"/>
+      <g fill="#ff8fb3" stroke="#8a1c4a" stroke-width="1">
+        <ellipse cx="16" cy="17" rx="3" ry="8" transform="rotate(-52 16 24)"/>
+        <ellipse cx="16" cy="17" rx="3" ry="8" transform="rotate(52 16 24)"/>
+        <ellipse cx="16" cy="16" rx="3.2" ry="9" fill="#ffc2d6"/>
+      </g>
+      <circle cx="16" cy="24" r="2.3" fill="#ffd166" stroke="#8a3b06" stroke-width=".8"/>
+      <ellipse cx="9.5" cy="8.5" rx="3.2" ry="1.6" fill="#fff" opacity=".8" transform="rotate(-35 9.5 8.5)"/>
     </svg>
-    <span class="titulo">BUBBLES.93.EXE <span class="lite">LITE</span></span>
+    <span class="titulo">ॐ ज्ञान बुलबुले <span class="lite">SHOT DE BUBBLES</span></span>
     <span class="tb-btns">
       <button class="tbtn" id="btnMin" type="button" title="Minimizar">_</button>
       <button class="tbtn" id="btnMax" type="button" title="Maximizar / restaurar">□</button>
@@ -651,22 +824,24 @@ details.ayuda summary:hover{text-decoration:underline}
     </span>
   </div>
 
+  <div class="toran" aria-hidden="true"></div>
   <div id="cuerpo">
     <main>
       <!-- ================= INICIO ================= -->
       <section id="screen-setup" class="screen active">
         <div class="hero">
-          <svg class="logo93" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
-            <path fill="#00AAAA" stroke="#000" stroke-width="1" d="M8 3h9v1h2v1h2v1h1v2h1v8h-1v2h-1v1h-2v1h-2v1H8v-1H6v-1H5v-1H4v-2H3V8h1V6h1V4h1V3h2z"/>
-            <path fill="#AA00AA" stroke="#000" stroke-width="1" d="M21 18h5v1h2v2h1v5h-1v2h-2v1h-5v-1h-2v-2h-1v-5h1v-2h2z"/>
-            <rect x="7" y="6" width="4" height="3" fill="#fff"/>
-            <rect x="12" y="12" width="2" height="2" fill="#dfffff"/>
-            <rect x="22" y="21" width="2" height="2" fill="#fff"/>
-            <rect x="12" y="20" width="5" height="5" fill="#FFFF55" stroke="#000"/>
-            <rect x="13" y="21" width="2" height="2" fill="#fff"/>
-          </svg>
+          <svg class="logo93" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="14" fill="#0b8a8f" stroke="#e8b74a" stroke-width="2"/>
+      <g fill="#ff8fb3" stroke="#8a1c4a" stroke-width="1">
+        <ellipse cx="16" cy="17" rx="3" ry="8" transform="rotate(-52 16 24)"/>
+        <ellipse cx="16" cy="17" rx="3" ry="8" transform="rotate(52 16 24)"/>
+        <ellipse cx="16" cy="16" rx="3.2" ry="9" fill="#ffc2d6"/>
+      </g>
+      <circle cx="16" cy="24" r="2.3" fill="#ffd166" stroke="#8a3b06" stroke-width=".8"/>
+      <ellipse cx="9.5" cy="8.5" rx="3.2" ry="1.6" fill="#fff" opacity=".8" transform="rotate(-35 9.5 8.5)"/>
+    </svg>
           <div class="hero-txt">
-            <h1>Shot de Bubbles <span class="badge93">93 · LITE</span></h1>
+            <h1>Shot de Bubbles <span class="badge93">ज्ञान</span></h1>
             <p class="subtitle"><span class="deva">ज्ञान बुलबुले</span> · gotas de sabiduría · <span class="deva">ॐ</span> · hecho con 💛 y chai 🍵</p>
           </div>
         </div>
@@ -719,7 +894,7 @@ details.ayuda summary:hover{text-decoration:underline}
           <span id="qNum"></span>
           <div id="dots"></div>
         </div>
-        <div id="qBanner"><span class="qmark">?</span><span id="qText"></span></div>
+        <div id="qBanner"><span class="qmark">ॐ</span><span id="qText"></span></div>
         <div class="ans-legend" id="ansLegend"></div>
         <div class="field-wrap" id="fieldWrap">
           <canvas id="field" width="640" height="640" aria-label="Campo de burbujas"></canvas>
@@ -749,24 +924,14 @@ details.ayuda summary:hover{text-decoration:underline}
       <!-- ================= VICTORIA ================= -->
       <section id="screen-win" class="screen">
         <div class="win-inner">
-          <svg class="diya" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
+          <svg class="diya" viewBox="0 0 24 24" aria-hidden="true">
             <g class="flame">
-              <rect x="11" y="1" width="2" height="2" fill="#FFFF55"/>
-              <rect x="10" y="3" width="4" height="2" fill="#FFD400"/>
-              <rect x="9" y="5" width="6" height="2" fill="#FF9933"/>
-              <rect x="8" y="7" width="8" height="2" fill="#AA5500"/>
-              <rect x="11" y="4" width="2" height="4" fill="#FFF3B0"/>
+              <path d="M12 .8c3.4 3.8 4.3 6.6 0 9.6-4.300-3-3.400-5.800 0-9.600z" fill="#ff9933" stroke="#c1121f" stroke-width=".8"/>
+              <path d="M12 4.800c1.700 1.900 2 3.200 0 4.500-2-1.300-1.700-2.600 0-4.500z" fill="#ffe08a"/>
             </g>
-            <rect x="11" y="9" width="2" height="2" fill="#000"/>
-            <rect x="4" y="11" width="16" height="2" fill="#808080"/>
-            <rect x="5" y="13" width="14" height="1" fill="#FFFF55"/>
-            <rect x="6" y="14" width="12" height="3" fill="#C0C0C0"/>
-            <rect x="6" y="14" width="2" height="3" fill="#FFF"/>
-            <rect x="16" y="14" width="2" height="3" fill="#808080"/>
-            <rect x="4" y="17" width="16" height="2" fill="#AA5500"/>
-            <rect x="6" y="19" width="12" height="2" fill="#808080"/>
-            <rect x="8" y="21" width="8" height="1" fill="#000"/>
-            <rect x="10" y="18" width="4" height="1" fill="#FFD400"/>
+            <path d="M1.500 11.500h21c0 5.500-4.300 9.800-10.500 9.800S1.500 17 1.500 11.500z" fill="#e8b74a" stroke="#6b3a0a" stroke-width="1.200"/>
+            <path d="M4.500 14h15" stroke="#c1121f" stroke-width="1.300"/>
+            <circle cx="12" cy="17.600" r="1.300" fill="#c1121f"/>
           </svg>
           <h2 class="win-title">¡MANTRA COMPLETO!</h2>
           <p class="win-msg" id="winMsg"></p>
@@ -908,9 +1073,9 @@ const cv = $('#field'), ctx = cv.getContext('2d');
 const W = 640, H = 640;
 const DPR = Math.min(2, window.devicePixelRatio || 1);
 cv.width = W * DPR; cv.height = H * DPR; ctx.scale(DPR, DPR);
-ctx.imageSmoothingEnabled = false;
+ctx.imageSmoothingEnabled = true;
 
-const CANDY = ['#00AAAA','#AA00AA','#AA5500','#5555FF','#FF5555','#55AA00','#0088AA'];
+const CANDY = ['#c1121f','#0b8a5f','#2a5bd7','#ff9933','#8e2bb5','#e91e8c','#00a7b5']; /* rubí, esmeralda, zafiro, azafrán, amatista, rosa, pavo real */
 const PRAISES = ['INCREIBLE!!!','¡GENIAL!','¡FANTÁSTICO!','¡BRUTAL!','¡WOW!','¡IMPRESIONANTE!'];
 const SX = W / 2, SY = H - 56, PROJ_R = 15, TOP_LIMIT = PROJ_R + 4;
 
@@ -919,7 +1084,7 @@ let proj = null, aimAng = -Math.PI / 2, state = 'idle', centerMsg = null;
 let combo = 0, lastPop = 0, ammoColor = pick(CANDY), nextColor = pick(CANDY);
 let streak = 0, triesThisQ = 0, trail = [], flash = 0, aiming = false, aimTarget = null;
 
-const STAR_COLORS = ['#ffffff','#ffffff','#a8ffff','#ffffa8'];
+const STAR_COLORS = ['#ffe9a8','#ffd166','#ffffff','#ffb066'];
 for(let i = 0; i < 42; i++)
   stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + .6, ph: Math.random() * 6.28, c: pick(STAR_COLORS) });
 
@@ -931,70 +1096,80 @@ function shade(hex, amt){
   return `rgb(${r},${g},${b})`;
 }
 
-/* sprites de burbuja pixelada, se dibujan una sola vez */
+/* gemas con aro dorado, se dibujan una sola vez */
 const bubbleCache = new Map();
 function bubbleSprite(r, color){
   const key = Math.round(r) + '|' + color;
   if(bubbleCache.has(key)) return bubbleCache.get(key);
-  const radius = Math.round(r);
-  const cell = Math.max(2, Math.round(radius / 12));
-  const size = Math.ceil((radius * 2 + 2) / cell) * cell;
+  const R = Math.round(r), size = R * 2 + 6, m = size / 2;
   const c = document.createElement('canvas');
-  c.width = c.height = size;
+  c.width = c.height = Math.ceil(size * DPR); c._w = size;
   const g = c.getContext('2d');
-  g.imageSmoothingEnabled = false;
-  const mid = size / 2;
-  const light = shade(color, 55), dark = shade(color, -55);
-
-  for(let y = 0; y < size; y += cell){
-    for(let x = 0; x < size; x += cell){
-      const dx = x + cell/2 - mid;
-      const dy = y + cell/2 - mid;
-      const d = Math.hypot(dx, dy);
-      if(d > radius) continue;
-      let fill = color;
-      if(d > radius - cell) fill = '#000';
-      else if(dx + dy > radius * 0.5 && ((Math.floor(x/cell) + Math.floor(y/cell)) & 1)) fill = dark;
-      else if(dx + dy < -radius * 0.8) fill = light;
-      g.fillStyle = fill;
-      g.fillRect(x, y, cell, cell);
-    }
+  g.scale(DPR, DPR);
+  g.beginPath(); g.arc(m, m, R, 0, 6.2832);
+  const gr = g.createRadialGradient(m - R * .35, m - R * .4, R * .08, m, m, R);
+  gr.addColorStop(0, shade(color, 95)); gr.addColorStop(.45, color); gr.addColorStop(1, shade(color, -75));
+  g.fillStyle = gr; g.fill();
+  g.lineWidth = Math.max(2, R / 8); g.strokeStyle = '#e8b74a'; g.stroke();
+  g.lineWidth = 1; g.strokeStyle = 'rgba(70,20,0,.55)';
+  g.beginPath(); g.arc(m, m, R - Math.max(2, R / 8) / 2 - .5, 0, 6.2832); g.stroke();
+  /* florecita central */
+  g.fillStyle = 'rgba(255,255,255,.16)';
+  for(let k = 0; k < 6; k++){
+    const a = k * Math.PI / 3;
+    g.beginPath(); g.ellipse(m + Math.cos(a) * R * .3, m + Math.sin(a) * R * .3, R * .17, R * .1, a, 0, 6.2832); g.fill();
   }
-  /* brillo duro estilo 8-bit */
-  const gx = Math.floor((mid - radius * 0.52) / cell) * cell;
-  const gy = Math.floor((mid - radius * 0.62) / cell) * cell;
-  g.fillStyle = '#FFFFFF';
-  g.fillRect(gx, gy, cell * 2, cell);
-  g.fillRect(gx + cell, gy + cell, cell, cell);
+  g.fillStyle = 'rgba(255,230,160,.55)'; g.beginPath(); g.arc(m, m, R * .1, 0, 6.2832); g.fill();
+  /* brillo */
+  g.fillStyle = 'rgba(255,255,255,.82)';
+  g.beginPath(); g.ellipse(m - R * .4, m - R * .46, R * .22, R * .12, -.7, 0, 6.2832); g.fill();
   bubbleCache.set(key, c);
   return c;
 }
 
 function drawBubble(x, y, r, color){
   const spr = bubbleSprite(r, color);
-  ctx.drawImage(spr, Math.round(x - spr.width / 2), Math.round(y - spr.height / 2));
+  ctx.drawImage(spr, x - spr._w / 2, y - spr._w / 2, spr._w, spr._w);
 }
 
 const bgPattern = (() => {
-  const c = document.createElement('canvas');
-  c.width = c.height = 8;
+  const T = 56, c = document.createElement('canvas');
+  c.width = c.height = T * DPR;
   const g = c.getContext('2d');
-  g.fillStyle = '#000040';
-  g.fillRect(0, 0, 8, 8);
-  g.fillStyle = '#000052';
-  g.fillRect(0, 0, 2, 2);
-  g.fillRect(4, 4, 2, 2);
-  g.fillRect(4, 0, 2, 2);
-  g.fillRect(0, 4, 2, 2);
-  return ctx.createPattern(c, 'repeat');
+  g.scale(DPR, DPR);
+  g.fillStyle = '#2b0d33'; g.fillRect(0, 0, T, T);
+  g.strokeStyle = 'rgba(232,183,74,.14)'; g.lineWidth = 1.2;
+  g.beginPath(); g.moveTo(28, 4); g.lineTo(52, 28); g.lineTo(28, 52); g.lineTo(4, 28); g.closePath(); g.stroke();
+  g.beginPath(); g.arc(28, 28, 9, 0, 6.2832); g.stroke();
+  g.fillStyle = 'rgba(255,153,51,.30)'; g.beginPath(); g.arc(28, 28, 2.4, 0, 6.2832); g.fill();
+  const p = ctx.createPattern(c, 'repeat');
+  if(p.setTransform) p.setTransform(new DOMMatrix().scale(1 / DPR));
+  return p;
 })();
 
+/* mandala grande que gira muy despacio detrás del juego */
+function drawMandala(now){
+  ctx.save();
+  ctx.translate(W / 2, H * .4); ctx.rotate(now / 14000);
+  ctx.strokeStyle = 'rgba(255,200,100,.10)'; ctx.fillStyle = 'rgba(255,153,51,.05)'; ctx.lineWidth = 2;
+  for(let ring = 0; ring < 3; ring++){
+    const n = 12 + ring * 4, rad = 90 + ring * 62, len = 40 + ring * 14;
+    for(let k = 0; k < n; k++){
+      ctx.save(); ctx.rotate(k * 6.2832 / n + ring * .2); ctx.translate(0, -rad);
+      ctx.beginPath(); ctx.ellipse(0, 0, len * .32, len * .6, 0, 0, 6.2832); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.beginPath(); ctx.arc(0, 0, rad - len * .6, 0, 6.2832); ctx.stroke();
+  }
+  ctx.restore();
+}
+
 function pixelText(text, x, y, size, color, align = 'center', shadow = 3){
-  ctx.font = size + 'px "VT323", "Courier New", monospace';
+  ctx.font = Math.round(size * .92) + 'px "Yatra One", Georgia, serif';
   ctx.textAlign = align;
   ctx.textBaseline = 'middle';
   if(shadow){
-    ctx.fillStyle = '#000';
+    ctx.fillStyle = '#2b0a0a';
     ctx.fillText(text, x + shadow, y + shadow);
   }
   ctx.fillStyle = color;
@@ -1044,7 +1219,7 @@ function spawnPop(x, y, color, big, showPts = true){
     const a = Math.random() * 6.28, sp = 1.5 + Math.random() * (big ? 4 : 2.5);
     particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1, color, t: 0, r: 2 + Math.random() * 3 });
   }
-  if(showPts) popups.push({ x, y: y - 8, text: big ? '+25' : '+6', t: 0, color: big ? '#FFFF55' : '#ffffff' });
+  if(showPts) popups.push({ x, y: y - 8, text: big ? '+25' : '+6', t: 0, color: big ? '#ffd166' : '#ffffff' });
 }
 
 function addScore(n){
@@ -1074,16 +1249,16 @@ function onCorrect(a, now){
   const first = triesThisQ === 0;
   if(first){ streak++; addScore(10 + Math.min(streak, 5) * 5); }
   flash = 1;
-  spawnPop(a.x, ansY(a, now), '#FFFF55', true);
+  spawnPop(a.x, ansY(a, now), '#ffd166', true);
   playCorrect();
-  centerMsg = { text: '¡CORRECTO!', sub: first ? (streak > 1 ? `RACHA x${streak} 🔥` : '¡A LA PRIMERA! ⭐') : pick(PRAISES), t: 0, color: '#FFFF55' };
+  centerMsg = { text: '¡CORRECTO!', sub: first ? (streak > 1 ? `RACHA x${streak} 🔥` : '¡A LA PRIMERA! ⭐') : pick(PRAISES), t: 0, color: '#ffd166' };
   const rect = cv.getBoundingClientRect();
   burst(rect.left + (a.x / W) * rect.width, rect.top + (ansY(a, now) / H) * rect.height);
   const all = [...decos, ...answers.filter(x => !x.spent)];
   const gen = generation;
   all.forEach((b, i) => setTimeout(() => {
     if(gen !== generation) return;
-    spawnPop(b.x, b.R ? ansY(b, performance.now()) : b.y, b.color || '#FFFF55');
+    spawnPop(b.x, b.R ? ansY(b, performance.now()) : b.y, b.color || '#ffd166');
     addScore(6);
     note(500 + Math.random() * 500, 0, .04, 'square', .045);
   }, 120 + i * 28));
@@ -1172,7 +1347,7 @@ function drawAimPath(){
   pts.forEach(([px, py], i) => {
     if(i % 2) return;
     ctx.globalAlpha = Math.max(.08, .72 * (1 - i / pts.length));
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#ffe9a8';
     ctx.fillRect(Math.round(px) - 1, Math.round(py) - 1, 3, 3);
   });
   ctx.globalAlpha = 1;
@@ -1182,8 +1357,9 @@ function draw(now){
   ctx.fillStyle = bgPattern;
   ctx.fillRect(0, 0, W, H);
   const sky = ctx.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, 'rgba(16,132,208,.28)'); sky.addColorStop(.55, 'rgba(0,0,0,0)'); sky.addColorStop(1, 'rgba(0,0,0,.5)');
+  sky.addColorStop(0, 'rgba(255,153,51,.22)'); sky.addColorStop(.55, 'rgba(0,0,0,0)'); sky.addColorStop(1, 'rgba(0,0,0,.5)');
   ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+  drawMandala(now);
   if(state !== 'aim') aimTarget = null;
 
   /* estrellitas pixel */
@@ -1209,7 +1385,7 @@ function draw(now){
   for(const a of answers){
     if(a.spent) continue;
     const y = ansY(a, now);
-    drawBubble(a.x, y, a.R, '#FFFF55');
+    drawBubble(a.x, y, a.R, '#ffd166');
     const tgt = a === aimTarget;
     if(tgt){
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.setLineDash([6, 6]); ctx.lineDashOffset = -now / 40;
@@ -1223,10 +1399,10 @@ function draw(now){
       const py = y + Math.sin(ang) * (a.R + 5);
       ctx.fillRect(Math.round(px) - 1, Math.round(py) - 1, 3, 3);
     }
-    ctx.font = '46px "VT323", "Courier New", monospace';
+    ctx.font = '40px "Yatra One", Georgia, serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#000000';
-    ctx.fillText(a.letter, a.x, y + 2);
+    ctx.fillStyle = 'rgba(255,243,196,.75)'; ctx.fillText(a.letter, a.x + 1, y + 3);
+    ctx.fillStyle = '#5a0f1c'; ctx.fillText(a.letter, a.x, y + 2);
   }
 
   for(const p of trail){
@@ -1266,40 +1442,37 @@ function draw(now){
     ctx.restore();
   }
 
-  if(flash > 0){ ctx.globalAlpha = flash * .35; ctx.fillStyle = '#ffff99'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+  if(flash > 0){ ctx.globalAlpha = flash * .35; ctx.fillStyle = '#ffe9a8'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
 
-  /* tubo del cañón: gira hacia donde apuntas */
+  /* tubo dorado: gira hacia donde apuntas */
   ctx.save();
   ctx.translate(SX, SY); ctx.rotate(aimAng + Math.PI / 2);
-  ctx.fillStyle = '#000';    ctx.fillRect(-11, -58, 22, 62);
-  ctx.fillStyle = '#808080'; ctx.fillRect(-9, -56, 18, 58);
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(-9, -56, 4, 58);
-  ctx.fillStyle = '#404040'; ctx.fillRect(5, -56, 4, 58);
-  ctx.fillStyle = '#000080'; ctx.fillRect(-11, -58, 22, 9);
-  ctx.fillStyle = '#FFFF55'; ctx.fillRect(-11, -49, 22, 2);
+  ctx.fillStyle = '#5a2a05'; ctx.fillRect(-11, -58, 22, 62);
+  const tg = ctx.createLinearGradient(-9, 0, 9, 0);
+  tg.addColorStop(0, '#fff3c4'); tg.addColorStop(.45, '#e8b74a'); tg.addColorStop(1, '#a8741a');
+  ctx.fillStyle = tg; ctx.fillRect(-9, -56, 18, 58);
+  ctx.fillStyle = '#c1121f'; ctx.fillRect(-9, -40, 18, 4); ctx.fillRect(-9, -24, 18, 4);
+  ctx.fillStyle = '#ff9933'; ctx.fillRect(-11, -58, 22, 9);
+  ctx.fillStyle = '#fff3c4'; ctx.fillRect(-11, -49, 22, 2);
   ctx.restore();
 
   /* siguiente burbuja */
-  pixelText('SIG.', SX - 104, SY - 18, 20, '#ffffff', 'center', 2);
+  pixelText('SIG.', SX - 104, SY - 18, 20, '#ffe9a8', 'center', 2);
   drawBubble(SX - 104, SY + 8, 12, nextColor);
 
-  /* cañón estilo botón Win95 */
-  const bx = SX - 38, by = H - 44, bw = 76, bh = 28;
-  ctx.fillStyle = '#000';
-  ctx.fillRect(bx - 2, by - 2, bw + 4, bh + 4);
-  ctx.fillStyle = '#c0c0c0';
-  ctx.fillRect(bx, by, bw, bh);
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(bx, by, bw, 3);
-  ctx.fillRect(bx, by, 3, bh);
-  ctx.fillStyle = '#808080';
-  ctx.fillRect(bx, by + bh - 3, bw, 3);
-  ctx.fillRect(bx + bw - 3, by, 3, bh);
-  ctx.fillStyle = '#404040';
-  ctx.fillRect(bx + 10, by + 9, bw - 20, 4);
-  ctx.fillStyle = '#000080';
-  ctx.fillRect(SX - 13, by + 16, 26, 6);
-  pixelText('93', SX, by + 19, 15, '#FFFF55', 'center', 1);
+  /* base: flor de loto y cuenco de latón */
+  const by = H - 34;
+  [-1.15, -.58, 0, .58, 1.15].forEach((ang, i) => {
+    ctx.save(); ctx.translate(SX, by + 10); ctx.rotate(ang);
+    ctx.fillStyle = i % 2 ? '#ff8fb3' : '#ffc2d6'; ctx.strokeStyle = '#8a1c4a'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(0, -20, 11, 24, 0, 0, 6.2832); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  });
+  ctx.fillStyle = '#e8b74a'; ctx.strokeStyle = '#6b3a0a'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(SX - 42, by); ctx.quadraticCurveTo(SX, by + 40, SX + 42, by); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#c1121f'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(SX - 34, by + 6); ctx.quadraticCurveTo(SX, by + 32, SX + 34, by + 6); ctx.stroke();
+  pixelText('ॐ', SX, by + 14, 22, '#5a0f1c', 'center', 0);
 
   if(state === 'aim') drawAimPath();
   drawBubble(SX, SY, PROJ_R + 3, ammoColor);
@@ -1337,19 +1510,22 @@ if('ResizeObserver' in window){
 }
 addEventListener('resize', fitCanvas);
 addEventListener('orientationchange', () => setTimeout(fitCanvas, 250));
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitCanvas);
+if(document.fonts){ document.fonts.load('20px "Yatra One"'); if(document.fonts.ready) document.fonts.ready.then(() => { fitCanvas(); fitTexts(); }); }
 
 /* ---------- texto que se ajusta solo (sin scroll) ---------- */
 function fitTexts(){
   if(!$('#screen-game').classList.contains('active')) return;
   for(const el of [$('#qBanner'), $('#ansLegend')]){
-    el.style.fontSize = '';
+    el.style.fontSize = ''; el.style.removeProperty('--lc');
     if(!el.clientHeight) continue;
     let sz = parseFloat(getComputedStyle(el).fontSize);
     while(sz > 8.5 && el.scrollHeight > el.clientHeight + 1){ sz -= .5; el.style.fontSize = sz + 'px'; }
+    if(el.scrollHeight > el.clientHeight + 1){
+      for(const lc of [3, 2, 1]){ el.style.setProperty('--lc', lc); if(el.scrollHeight <= el.clientHeight + 1) break; }
+    }
   }
 }
-addEventListener('resize', fitTexts);
+addEventListener('resize', () => { fitTexts(); if(deck.length && $('#screen-game').classList.contains('active')) renderDots(); });
 addEventListener('orientationchange', () => setTimeout(() => { fitTexts(); fitCanvas(); }, 260));
 
 /* entrada: mouse y táctil */
@@ -1393,7 +1569,8 @@ cv.addEventListener('contextmenu', e => e.preventDefault());
 
 /* ---------- flujo del juego ---------- */
 function renderDots(){
-  if(deck.length > 12){
+  const hw = $('.game-hud').clientWidth || innerWidth;
+  if(deck.length > Math.max(5, Math.min(12, Math.floor(hw * .34 / 16)))){
     $('#dots').innerHTML = `<div class="pbar"><i style="width:${Math.round((idx + 1) / deck.length * 100)}%"></i></div>`;
     return;
   }
@@ -1539,7 +1716,7 @@ function openDash(){
 
 /* ---------- confeti pixel ---------- */
 function burst(x, y){
-  const colors = ['#FFFF55','#00FFFF','#FF55FF','#FF5555','#55FF55','#FFFFFF','#000080','#00AAAA'];
+  const colors = ['#ff9933','#ffd166','#e91e8c','#c1121f','#ffffff','#0b8a8f','#8e2bb5','#ffb347'];
   for(let i = 0; i < 16; i++){
     const s = document.createElement('span');
     s.className = 'particle';
